@@ -1,0 +1,35 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "fl-heart"
+version = "1.0.0"
+description = "Federated learning for heart disease prediction with Flower (4 hospitals)"
+license = "Apache-2.0"
+dependencies = [
+    "flwr>=1.42.0",
+    "torch",
+    "numpy",
+    "pandas",
+    "scikit-learn",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["fl_heart"]
+
+[tool.flwr.app]
+publisher = "bsmamatha2005"
+
+[tool.flwr.app.components]
+serverapp = "fl_heart.server_app:app"
+clientapp = "fl_heart.client_app:app"
+
+[tool.flwr.app.config]
+num-server-rounds = 20
+learning-rate = 0.01
+local-epochs = 3
+batch-size = 32
+proximal-mu = 0.0
+curv-lambda = 0.0
+seed = 42

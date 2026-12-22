@@ -1,0 +1,6 @@
+flwr[simulation]>=1.42.0
+torch
+numpy
+pandas
+scikit-learn
+matplotlib
